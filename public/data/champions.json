@@ -1,0 +1,851 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-16T09:00:00.000Z",
+  "champions": [
+    {
+      "id": "aatrox",
+      "slug": "aatrox",
+      "name": "Aatrox",
+      "title": "Quỷ Kiếm Darkin",
+      "lore": "Từng là những người bảo hộ cao quý của Shurima để chống lại Hư Không, Aatrox cùng đồng bọn cuối cùng lại trở thành một mối hiểm họa còn lớn hơn đối với cả Runeterra, và chỉ bị đánh bại bằng món phép thuật khôn ngoan của nhân loại. Nhưng sau nhiều thế kỉ bị giam cầm, Aatrox là kẻ đầu tiên một lần nữa tìm về với tự do, bằng cách vấy bẩn và biến đổi những kẻ ngu ngốc dám cầm thử thứ vũ khí ma thuật chứa đựng linh hồn hắn. Giờ đây, với da thịt chiếm đoạt được, hắn quay trở lại Runeterra trong một hình hài khủng khiếp tương tự trước đây, tìm kiếm sự tàn sát và trả món hận thù năm xưa.",
+      "roles": [
+        "Đấu Sĩ"
+      ],
+      "difficulty": "Trung Bình",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aatrox_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg",
+      "skills": [
+        {
+          "id": "aatrox-passive",
+          "key": "NỘI TẠI",
+          "name": "Đường Kiếm Tuyệt Diệt",
+          "description": "Thường kỳ, đòn đánh kế tiếp của Aatrox sẽ gây thêm sát thương phép và hồi máu, dựa trên máu tối đa của mục tiêu.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Aatrox_Passive.png",
+          "previewImageUrl": "./images/skills/aatrox-passive.svg"
+        },
+        {
+          "id": "aatrox-q",
+          "key": "Q",
+          "name": "Quỷ Kiếm Darkin",
+          "description": "Aatrox đập kiếm xuống đất, gây sát thương vật lý. Có thể chém ba lần, mỗi lần có một diện tác dụng khác nhau.",
+          "cooldown": "14/12/10/8/6s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AatroxQ.png",
+          "previewImageUrl": "./images/skills/aatrox-q.svg"
+        },
+        {
+          "id": "aatrox-w",
+          "key": "W",
+          "name": "Xiềng Xích Địa Ngục",
+          "description": "Aatrox đập kiếm xuống đất, gây sát thương lên kẻ địch đầu tiên trúng phải. Tướng và quái to phải nhanh rời vùng tác động nếu không muốn bị kéo về tâm và chịu sát thương lần nữa.",
+          "cooldown": "18/16.5/15/13.5/12s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AatroxW.png",
+          "previewImageUrl": "./images/skills/aatrox-w.svg"
+        },
+        {
+          "id": "aatrox-e",
+          "key": "E",
+          "name": "Bộ Pháp Hắc Ám",
+          "description": "Nội tại giúp Aatrox hồi máu khi gây sát thương lên tướng. Kích hoạt giúp Aatrox lướt theo hướng chỉ định.",
+          "cooldown": "9/8/7/6/5s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AatroxE.png",
+          "previewImageUrl": "./images/skills/aatrox-e.svg"
+        },
+        {
+          "id": "aatrox-r",
+          "key": "R",
+          "name": "Chiến Binh Tận Thế",
+          "description": "Aatrox hóa quỷ, làm hoảng sợ lính địch gần đó và được cộng SMCK, tăng hồi máu cũng như Tốc độ Di chuyển. Nếu hắn tham gia hạ gục, hiệu ứng này được kéo dài.",
+          "cooldown": "120/100/80s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AatroxR.png",
+          "previewImageUrl": "./images/skills/aatrox-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "aatrox-skin-0",
+          "name": "Aatrox Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "aatrox-skin-1",
+          "name": "Aatrox Công Lý",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_1.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "aatrox-skin-2",
+          "name": "Aatrox Máy Móc",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_2.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_2.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        },
+        {
+          "id": "aatrox-skin-3",
+          "name": "Aatrox Thợ Săn Đại Dương",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_3.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_3.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "aatrox-skin-7",
+          "name": "Aatrox Huyết Nguyệt",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_7.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_7.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "huyet-nguyet"
+        },
+        {
+          "id": "aatrox-skin-8",
+          "name": "Aatrox Huyết Nguyệt - Hàng Hiệu",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_8.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_8.jpg",
+          "rarity": "Hàng Hiệu",
+          "collectionId": "huyet-nguyet"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    },
+    {
+      "id": "ahri",
+      "slug": "ahri",
+      "name": "Ahri",
+      "title": "Hồ Ly Chín Đuôi",
+      "lore": "Sinh ra với kết nối ma thuật cõi linh giới, Ahri là một vastaya cáo tinh với khả năng thao túng cảm xúc của con mồi và hấp thụ tinh hoa từ chúng—nhận được một phần ký ức và trí tuệ từ mỗi linh hồn mà cô nàng hấp thụ. Từng là một kẻ săn mồi mạnh mẽ và bướng bỉnh, giờ đây Ahri ngao du khắp thế giới để tìm kiếm manh mối về tổ tiên của mình cũng như thay thế những ký ức bị đánh cắp bởi chính ký ức của bản thân cô.",
+      "roles": [
+        "Pháp Sư",
+        "Sát Thủ"
+      ],
+      "difficulty": "Trung Bình",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ahri_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+      "skills": [
+        {
+          "id": "ahri-passive",
+          "key": "NỘI TẠI",
+          "name": "Hút Hồn",
+          "description": "Sau khi hạ 9 lính hoặc quái, Ahri sẽ được hồi máu.  Khi tham gia hạ gục tướng, Ahri sẽ được hồi máu nhiều hơn.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Ahri_SoulEater2.png",
+          "previewImageUrl": "./images/skills/ahri-passive.svg"
+        },
+        {
+          "id": "ahri-q",
+          "key": "Q",
+          "name": "Quả Cầu Ma Thuật",
+          "description": "Ahri phóng ra và thu lại quả cầu ma thuật của mình, gây sát thương phép trên đường phóng đi và sát thương chuẩn trên đường thu về.",
+          "cooldown": "7s",
+          "cost": "55/65/75/85/95",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AhriQ.png",
+          "previewImageUrl": "./images/skills/ahri-q.svg"
+        },
+        {
+          "id": "ahri-w",
+          "key": "W",
+          "name": "Lửa Hồ Ly",
+          "description": "Ahri nhận thêm Tốc độ Di chuyển và triệu hồi ra ba ngọn lửa hồ ly, tự động khóa mục tiêu và tấn công những kẻ địch ở gần.",
+          "cooldown": "9/8/7/6/5s",
+          "cost": "30",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AhriW.png",
+          "previewImageUrl": "./images/skills/ahri-w.svg"
+        },
+        {
+          "id": "ahri-e",
+          "key": "E",
+          "name": "Hôn Gió",
+          "description": "Ahri hôn gió, gây sát thương và mê hoặc kẻ địch đầu tiên trúng chiêu, ngay lập tức ngắt quãng kỹ năng di chuyển và khiến chúng bước về phía cô một cách vô hại.",
+          "cooldown": "12s",
+          "cost": "60",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AhriE.png",
+          "previewImageUrl": "./images/skills/ahri-e.svg"
+        },
+        {
+          "id": "ahri-r",
+          "key": "R",
+          "name": "Phi Hồ",
+          "description": "Ahri lướt đi và bắn ra những tia sét linh hồn, gây sát thương lên kẻ địch xung quanh. Phi Hồ có thể được sử dụng tối đa ba lần trước khi hồi chiêu, và nhận được thêm một lần tái sử dụng với mỗi mạng tham gia hạ gục tướng địch.",
+          "cooldown": "140/120/100s",
+          "cost": "100",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AhriR.png",
+          "previewImageUrl": "./images/skills/ahri-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "ahri-skin-0",
+          "name": "Ahri Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-1",
+          "name": "Ahri Hàn Triều",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_1.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-2",
+          "name": "Ahri Bóng Đêm",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_2.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_2.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-3",
+          "name": "Ahri Hỏa Hồ Ly",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_3.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_3.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-4",
+          "name": "Ahri Thần Tượng Âm Nhạc",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_4.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_4.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-5",
+          "name": "Ahri Thách Đấu",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_5.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_5.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "ahri-skin-14",
+          "name": "Ahri Vệ Binh Tinh Tú",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg",
+          "rarity": "Huyền Thoại",
+          "collectionId": "ve-binh-tinh-tu"
+        },
+        {
+          "id": "ahri-skin-15",
+          "name": "K/DA Ahri",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_15.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_15.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "kda"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    },
+    {
+      "id": "akali",
+      "slug": "akali",
+      "name": "Akali",
+      "title": "Sát Thủ Đơn Độc",
+      "lore": "Rời khỏi Hội Kinkou, từ bỏ danh hiệu Nắm Đấm Bóng Đêm, Akali giờ trở thành thứ vũ khí giết chóc hành động một mình mà người dân cần. Dù vẫn khắc ghi những gì học được từ Shen, cô đã thế sẽ tiêu diệt mọi kẻ thù của Ionia, từng mạng từng mạng một. Akali có thể ra tay trong yên lặng, nhưng thông điệp của cô rất rõ ràng: hãy khiếp sợ một sát thủ vô chủ.",
+      "roles": [
+        "Sát Thủ"
+      ],
+      "difficulty": "Cao",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Akali_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_0.jpg",
+      "skills": [
+        {
+          "id": "akali-passive",
+          "key": "NỘI TẠI",
+          "name": "Dấu Ấn Sát Thủ",
+          "description": "Dùng kỹ năng sát thương tướng địch tạo một vòng năng lượng quanh chúng. Rời khỏi vòng này cường hóa đòn đánh kế tiếp của Akali, giúp tăng tầm và sát thương.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Akali_P.png",
+          "previewImageUrl": "./images/skills/akali-passive.svg"
+        },
+        {
+          "id": "akali-q",
+          "key": "Q",
+          "name": "Phi Đao Năm Cánh",
+          "description": "Akali ném ra năm phi đao, gây sát thương dựa trên Sức mạnh Công kích cộng thêm và Sức mạnh Phép thuật của cô, đồng thời làm chậm.",
+          "cooldown": "1.5s",
+          "cost": "110/100/90/80/70",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkaliQ.png",
+          "previewImageUrl": "./images/skills/akali-q.svg"
+        },
+        {
+          "id": "akali-w",
+          "key": "W",
+          "name": "Bom Khói",
+          "description": "Akali ném bom khói và nhận thêm Tốc độ Di chuyển trong thoáng chốc. Khi đứng trong khói mù, Akali được vô hình và không thể bị chỉ định. Tấn công hoặc dùng kỹ năng thoáng làm cô lộ diện.",
+          "cooldown": "20/19/18/17/16s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkaliW.png",
+          "previewImageUrl": "./images/skills/akali-w.svg"
+        },
+        {
+          "id": "akali-e",
+          "key": "E",
+          "name": "Phóng Phi Tiêu",
+          "description": "Akali nhảy lùi lại và phóng phi tiêu ra trước mặt, gây sát thương phép. Kẻ địch đầu tiên hoặc khói mù trúng phải bị đánh dấu. Tái kích hoạt để lướt tới chỗ mục tiêu bị đánh dấu, gây thêm sát thương.",
+          "cooldown": "16/14.5/13/11.5/10s",
+          "cost": "30",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkaliE.png",
+          "previewImageUrl": "./images/skills/akali-e.svg"
+        },
+        {
+          "id": "akali-r",
+          "key": "R",
+          "name": "Sát Chiêu Hoàn Hảo",
+          "description": "Akali lướt theo hướng chỉ định, gây sát thương lên kẻ địch trúng chiêu. Tái kích hoạt: Akali lướt theo hướng chỉ định, kết liễu tất cả kẻ địch trúng chiêu.",
+          "cooldown": "120/90/60s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkaliR.png",
+          "previewImageUrl": "./images/skills/akali-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "akali-skin-0",
+          "name": "Akali Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "akali-skin-1",
+          "name": "Akali Ong Bắp Cày",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_1.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "akali-skin-2",
+          "name": "Akali Hỏa Ngục",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_2.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_2.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "akali-skin-3",
+          "name": "Akali Cầu Thủ",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_3.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_3.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "akali-skin-4",
+          "name": "Akali Y Tá",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_4.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_4.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "akali-skin-5",
+          "name": "Akali Huyết Nguyệt",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_5.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_5.jpg",
+          "rarity": "Thường",
+          "collectionId": "huyet-nguyet"
+        },
+        {
+          "id": "akali-skin-9",
+          "name": "K/DA Akali",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_9.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_9.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "kda"
+        },
+        {
+          "id": "akali-skin-14",
+          "name": "SIÊU PHẨM: Akali",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_14.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_14.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "sieu-pham"
+        },
+        {
+          "id": "akali-skin-61",
+          "name": "Akali Vệ Binh Tinh Tú",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_61.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_61.jpg",
+          "rarity": "Huyền Thoại",
+          "collectionId": "ve-binh-tinh-tu"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    },
+    {
+      "id": "akshan",
+      "slug": "akshan",
+      "name": "Akshan",
+      "title": "Vệ Binh Ranh Mãnh",
+      "lore": "Nhướn mày trước hiểm nguy, Akshan chiến đấu với cái ác bằng thần thái rạng ngời cùng ý chí báo thù luôn bừng cháy trong bộ áo sơ mi thiếu vải. Với kỹ năng lén lút vô cùng điêu luyện, anh có thể bất chợt lẩn khuất trước tầm mắt của kẻ thù và đột ngột quay trở lại vào thời khắc chúng ít mong đợi nhất. Cùng niềm tin và nhận thức về công lý, kết hợp với thứ vũ khí có thể đảo ngược sự sống và cái chết trứ danh, anh sửa mọi sai lầm của những kẻ vô lại tại Runeterra theo kim chỉ nam đạo đức của riêng mình: “Đừng là một kẻ khốn nạn.”",
+      "roles": [
+        "Xạ Thủ",
+        "Sát Thủ"
+      ],
+      "difficulty": "Cao",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Akshan_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg",
+      "skills": [
+        {
+          "id": "akshan-passive",
+          "key": "NỘI TẠI",
+          "name": "Không Từ Thủ Đoạn",
+          "description": "Mỗi ba lần gây sát thương từ Đòn Đánh hoặc Kỹ Năng gây thêm sát thương và cho một Lá Chắn nếu mục tiêu là Tướng.Khi Akshan tấn công, gã sẽ bắn ra thêm một Đòn Đánh phụ gây ít sát thương hơn. Nếu hủy đòn đánh phụ, gã được tăng Tốc Độ Di Chuyển.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/akshan_p.png",
+          "previewImageUrl": "./images/skills/akshan-passive.svg"
+        },
+        {
+          "id": "akshan-q",
+          "key": "Q",
+          "name": "Boomerang Hàng Hiệu",
+          "description": "Akshan ném một boomerang gây sát thương trên đường đi và đường về, tăng tầm mỗi khi nó trúng phải một kẻ địch.",
+          "cooldown": "9/8/7/6/5s",
+          "cost": "60/65/70/75/80",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkshanQ.png",
+          "previewImageUrl": "./images/skills/akshan-q.svg"
+        },
+        {
+          "id": "akshan-w",
+          "key": "W",
+          "name": "Len Lén Báo Thù",
+          "description": "Akshan tự động đánh dấu tướng địch là Kẻ Vô Lại khi chúng hạ gục đồng minh của gã. Nếu Akshan hạ gục một Kẻ Vô Lại, gã hồi sinh cho đồng minh vừa bị giết, nhận thêm vàng, và xóa tất cả đánh dấu còn lại.Khi kích hoạt, Akshan tiến vào trạng thái ngụy trang, nhận thêm Tốc Độ Di Chuyển và Hồi Năng Lượng nếu tiến về phía Kẻ Vô Lại. Akshan mất đi khả năng ngụy trang sau một chốc lát nếu không ở trong bụi hoặc gần tường.",
+          "cooldown": "18/14/10/6/2s",
+          "cost": "40/30/20/10/0",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkshanW.png",
+          "previewImageUrl": "./images/skills/akshan-w.svg"
+        },
+        {
+          "id": "akshan-e",
+          "key": "E",
+          "name": "Đu Kiểu Anh Hùng",
+          "description": "Akshan bắn ra một dây móc cài vào một địa hình rồi đu vòng quanh nó, liên tục xả đạn vào kẻ địch gần nhất trong khi đu dây. Gã có thể nhảy xuống sớm hoặc bị văng ra nếu va chạm với tướng hoặc địa hình.",
+          "cooldown": "18/16.5/15/13.5/12s",
+          "cost": "70",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkshanE.png",
+          "previewImageUrl": "./images/skills/akshan-e.svg"
+        },
+        {
+          "id": "akshan-r",
+          "key": "R",
+          "name": "Phát Bắn Nhớ Đời",
+          "description": "Akshan khóa mục tiêu vào một tướng địch và bắt đầu tích trữ đạn. Khi kết thúc vận sức, gã khai hỏa tất cả những phát đạn đã tích trữ, gây sát thương dựa trên máu đã mất lên tướng, lính, hoặc trụ đầu tiên mà nó trúng phải.",
+          "cooldown": "100/85/70s",
+          "cost": "100",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AkshanR.png",
+          "previewImageUrl": "./images/skills/akshan-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "akshan-skin-0",
+          "name": "Akshan Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "akshan-skin-1",
+          "name": "Akshan Thiên Tài Công Nghệ",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_1.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        },
+        {
+          "id": "akshan-skin-10",
+          "name": "Akshan Hồng Pha Lê",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_10.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_10.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        },
+        {
+          "id": "akshan-skin-20",
+          "name": "Akshan Tam Đại Danh Thần",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_20.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_20.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        },
+        {
+          "id": "akshan-skin-21",
+          "name": "Akshan Cao Bồi",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_21.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_21.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "cao-boi"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    },
+    {
+      "id": "yasuo",
+      "slug": "yasuo",
+      "name": "Yasuo",
+      "title": "Kẻ Bất Dung Thứ",
+      "lore": "Một người Ionia đầy kiên định, chàng kiếm sĩ Yasuo được rèn luyện để sử dụng gió làm vũ khí tấn công kẻ thù. Khi còn trẻ, anh bị kết oan tội sát hại sư phụ - không thể chứng minh mình vô tội, anh buộc phải xuống tay với chính anh trai để tự vệ. Sau này, hung thủ thực sự đã lộ diện, nhưng Yasuo vẫn không thể tha thứ cho bản thân về những gì mình đã làm, và giờ lãng du khắp quê hương chỉ với ngọn gió dẫn đường.",
+      "roles": [
+        "Đấu Sĩ",
+        "Sát Thủ"
+      ],
+      "difficulty": "Cao",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Yasuo_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+      "skills": [
+        {
+          "id": "yasuo-passive",
+          "key": "NỘI TẠI",
+          "name": "Đạo Của Lãng Khách",
+          "description": "Tỉ lệ Chí mạng của Yasuo được gia tăng. Ngoài ra, Yasuo tích lá chắn mỗi khi di chuyển. Lá chắn kích hoạt khi anh chịu sát thương từ tướng hoặc quái.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Yasuo_Passive.png",
+          "previewImageUrl": "./images/skills/yasuo-passive.svg"
+        },
+        {
+          "id": "yasuo-q",
+          "key": "Q",
+          "name": "Bão Kiếm",
+          "description": "Đâm tới, sát thương tất cả kẻ địch trên đường thẳng.Khi trúng, cho một cộng dồn Tụ Bão trong vài giây. Ở 2 cộng dồn, Bão Kiếm bắn ra lốc xoáy hất kẻ địch Lên Không.Bão Kiếm được coi như đòn đánh thường.",
+          "cooldown": "4s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/YasuoQ1Wrapper.png",
+          "previewImageUrl": "./images/skills/yasuo-q.svg"
+        },
+        {
+          "id": "yasuo-w",
+          "key": "W",
+          "name": "Tường Gió",
+          "description": "Tạo tường gió chặn các luồng đạn của kẻ địch trong 4 giây.",
+          "cooldown": "25/23/21/19/17s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/YasuoW.png",
+          "previewImageUrl": "./images/skills/yasuo-w.svg"
+        },
+        {
+          "id": "yasuo-e",
+          "key": "E",
+          "name": "Quét Kiếm",
+          "description": "Lướt xuyên qua mục tiêu, gây sát thương phép. Mỗi lần lướt sẽ tăng sát thương của lần lướt kế tiếp (có giới hạn tối đa).Không thể dùng lên cùng một kẻ địch trong vài giây.Nếu dùng Bão Kiếm khi đang lướt, nó sẽ tấn công theo hình tròn.",
+          "cooldown": "0.5/0.4/0.3/0.2/0.1s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/YasuoE.png",
+          "previewImageUrl": "./images/skills/yasuo-e.svg"
+        },
+        {
+          "id": "yasuo-r",
+          "key": "R",
+          "name": "Trăng Trối",
+          "description": "Dịch chuyển đến chỗ một tướng địch đang bị Hất Lên Không, gây sát thương vật lý và giữ tất cả những kẻ địch cùng bị Hất Lên Không ở xung quanh trên không thêm một chút. Hồi đầy thanh Nhịp nhưng xóa hết cộng dồn của Tụ Bão.Trong một khoảng thời gian sau đó, những đòn chí mạng của Yasuo sẽ nhận một lượng lớn Xuyên Giáp Cộng Thêm.",
+          "cooldown": "70/50/30s",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/YasuoR.png",
+          "previewImageUrl": "./images/skills/yasuo-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "yasuo-skin-0",
+          "name": "Yasuo Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "yasuo-skin-1",
+          "name": "Yasuo Cao Bồi",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_1.jpg",
+          "rarity": "Thường",
+          "collectionId": "cao-boi"
+        },
+        {
+          "id": "yasuo-skin-2",
+          "name": "SIÊU PHẨM: Yasuo",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_2.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_2.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "sieu-pham"
+        },
+        {
+          "id": "yasuo-skin-3",
+          "name": "Yasuo Huyết Nguyệt",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_3.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_3.jpg",
+          "rarity": "Thường",
+          "collectionId": "huyet-nguyet"
+        },
+        {
+          "id": "yasuo-skin-9",
+          "name": "Yasuo Ma Kiếm",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_9.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_9.jpg",
+          "rarity": "Huyền Thoại",
+          "collectionId": ""
+        },
+        {
+          "id": "yasuo-skin-10",
+          "name": "Yasuo Kiếm Khách Không Gian",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_10.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_10.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": ""
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    },
+    {
+      "id": "lux",
+      "slug": "lux",
+      "name": "Lux",
+      "title": "Tiểu Thư Ánh Sáng",
+      "lore": "Luxanna Crownguard đến từ một vương quốc xa lạ, Demacia, nơi người đời coi khả năng ma thuật là nỗi sợ và nghi kỵ nó. Lo sợ bị phát hiện và lưu đày vì sở hữu khả năng điều khiển ánh sáng theo ý muốn, cô lớn lên trong nỗi lo lắng và buộc phải giữ bí mật về nó để bảo toàn vị thế của gia tộc. Tuy nhiên, sự lạc quan và yêu đời của Lux đã giúp cô nắm bắt được tài năng độc nhất này và bí mật sử dụng nó để phục vụ quê hương mình.",
+      "roles": [
+        "Pháp Sư",
+        "Hỗ Trợ"
+      ],
+      "difficulty": "Thấp",
+      "portraitUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Lux_0.jpg",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+      "skills": [
+        {
+          "id": "lux-passive",
+          "key": "NỘI TẠI",
+          "name": "Chớp Lửa Soi Rọi",
+          "description": "Các kỹ năng sát thương của Lux phủ năng lượng lên kẻ địch trong một vài giây. Đòn đánh kế tiếp của Lux đốt cháy năng lượng này, gây thêm sát thương (tùy theo cấp của Lux) lên mục tiêu.",
+          "cooldown": "Nội tại",
+          "cost": "Không tiêu hao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/LuxIlluminatingFraulein.png",
+          "previewImageUrl": "./images/skills/lux-passive.svg"
+        },
+        {
+          "id": "lux-q",
+          "key": "Q",
+          "name": "Khóa Ánh Sáng",
+          "description": "Lux phóng ra một quả cầu ánh sáng làm trói chân và gây sát thương tối đa 2 mục tiêu.",
+          "cooldown": "10s",
+          "cost": "50",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/LuxLightBinding.png",
+          "previewImageUrl": "./images/skills/lux-q.svg"
+        },
+        {
+          "id": "lux-w",
+          "key": "W",
+          "name": "Lăng Kính Phòng Hộ",
+          "description": "Lux ném chiếc gậy phép của mình làm bẻ cong tia sáng quanh các đơn vị đồng minh chạm phải, bảo vệ họ khỏi sát thương nhận phải.",
+          "cooldown": "12/11.5/11/10.5/10s",
+          "cost": "60/65/70/75/80",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/LuxPrismaticWave.png",
+          "previewImageUrl": "./images/skills/lux-w.svg"
+        },
+        {
+          "id": "lux-e",
+          "key": "E",
+          "name": "Quả Cầu Ánh Sáng",
+          "description": "Bắn một vòng xoáy năng lượng đến vị trí đã chọn, làm chậm kẻ địch cạnh bên. Lux có thể kích nổ gây sát thương tại vị trí đó.",
+          "cooldown": "10/9.5/9/8.5/8s",
+          "cost": "70/80/90/100/110",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/LuxLightStrikeKugel.png",
+          "previewImageUrl": "./images/skills/lux-e.svg"
+        },
+        {
+          "id": "lux-r",
+          "key": "R",
+          "name": "Cầu Vồng Tối Thượng",
+          "description": "Sau khi tích tụ năng lượng, Lux bắn một dải sáng gây sát thương lên tất cả mục tiêu trong vùng ảnh hưởng. Ngoài ra tuyệt chiêu này còn kích hoạt nội tại của Lux và đặt lại thời gian bùa hại Chớp Lửa Soi Rọi trên mục tiêu.",
+          "cooldown": "60/50/40s",
+          "cost": "100",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/LuxR.png",
+          "previewImageUrl": "./images/skills/lux-r.svg"
+        }
+      ],
+      "skins": [
+        {
+          "id": "lux-skin-0",
+          "name": "Lux Mặc Định",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+          "rarity": "Mặc định",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-1",
+          "name": "Lux Phù Thủy",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_1.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_1.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-2",
+          "name": "Lux Đạo Tặc",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_2.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_2.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-3",
+          "name": "Lux Biệt Kích",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_3.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_3.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-4",
+          "name": "Lux Hoàng Tộc",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_4.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_4.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-5",
+          "name": "Lux Quân Đoàn Thép",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_5.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_5.jpg",
+          "rarity": "Thường",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-6",
+          "name": "Lux Vệ Binh Tinh Tú",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_6.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_6.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "ve-binh-tinh-tu"
+        },
+        {
+          "id": "lux-skin-7",
+          "name": "Lux Thập Đại Nguyên Tố",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_7.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_7.jpg",
+          "rarity": "Tối Thượng",
+          "collectionId": ""
+        },
+        {
+          "id": "lux-skin-17",
+          "name": "Lux Vũ Trụ Hủy Diệt",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_17.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_17.jpg",
+          "rarity": "Huyền Thoại",
+          "collectionId": "hac-tinh"
+        },
+        {
+          "id": "lux-skin-18",
+          "name": "Lux Nữ Thần Vũ Trụ",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_18.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_18.jpg",
+          "rarity": "Huyền Thoại",
+          "collectionId": "hac-tinh"
+        },
+        {
+          "id": "lux-skin-29",
+          "name": "Lux Sứ Thanh Hoa",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_29.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_29.jpg",
+          "rarity": "Sử Thi",
+          "collectionId": "su-thanh-hoa"
+        },
+        {
+          "id": "lux-skin-40",
+          "name": "Lux Sứ Thanh Hoa - Hàng Hiệu",
+          "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_40.jpg",
+          "thumbnailUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_40.jpg",
+          "rarity": "Hàng Hiệu",
+          "collectionId": "su-thanh-hoa"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:00:00.000Z"
+    }
+  ],
+  "collections": [
+    {
+      "id": "su-thanh-hoa",
+      "slug": "su-thanh-hoa",
+      "name": "Sứ Thanh Hoa",
+      "description": "Những vệ thần mang trong mình cổ vật gốm sứ men lam truyền thống và sức mạnh của Thập Nhị Linh Thú.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_29.jpg",
+      "accentColor": "#38bdf8",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "hac-tinh",
+      "slug": "hac-tinh",
+      "name": "Hắc Tinh & Vũ Trụ",
+      "description": "Cuộc chiến vĩnh hằng giữa những thực thể Vũ Trụ bảo vệ thiên hà và thế lực Hắc Tinh hủy diệt mọi vì sao.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_17.jpg",
+      "accentColor": "#a855f7",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "ve-binh-tinh-tu",
+      "slug": "ve-binh-tinh-tu",
+      "name": "Vệ Binh Tinh Tú",
+      "description": "Những chiến binh được Ánh Sao Đầu Tiên lựa chọn, mang trọng trách bảo vệ vũ trụ trước bóng tối.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg",
+      "accentColor": "#ec4899",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "huyet-nguyet",
+      "slug": "huyet-nguyet",
+      "name": "Huyết Nguyệt",
+      "description": "Giáo phái mặt nạ Ionia tôn thờ ác quỷ dưới ánh trăng máu rực đỏ, nơi linh hồn và bóng tối hòa làm một.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_7.jpg",
+      "accentColor": "#ef4444",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "sieu-pham",
+      "slug": "sieu-pham",
+      "name": "SIÊU PHẨM",
+      "description": "Thế giới tương lai cyberpunk với những chiến binh được cường hóa công nghệ cao và lưỡi kiếm năng lượng.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_2.jpg",
+      "accentColor": "#06b6d4",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "cao-boi",
+      "slug": "cao-boi",
+      "name": "Cao Bồi",
+      "description": "Miền viễn tây rực lửa địa ngục nơi những tay súng, kiếm khách và ác quỷ đối đầu giữa sa mạc hoang tàn.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_21.jpg",
+      "accentColor": "#f59e0b",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "kda",
+      "slug": "kda",
+      "name": "K/DA",
+      "description": "Nhóm nhạc pop toàn cầu đình đám khuấy đảo sân khấu thế giới với phong cách thời thượng rực sáng.",
+      "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_15.jpg",
+      "accentColor": "#c084fc",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-lol-navy: #0a1428;
+  --color-lol-navy-deep: #060e1f;
+  --color-lol-gold: #c8aa6e;
+  --color-lol-gold-light: #f0e6d2;
+  --color-lol-gold-dark: #785a28;
+  --color-lol-blue: #0ac8b9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbar for skin strip & admin tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e1f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3850;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8aa6e;
+}
