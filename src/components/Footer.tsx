@@ -28,6 +28,12 @@ export function Footer() {
             Bộ sưu tập
           </Link>
           <Link
+            to="/universe"
+            className="hover:text-[#f0e6d2] transition-colors uppercase tracking-wider font-semibold"
+          >
+            Vũ trụ
+          </Link>
+          <Link
             to="/admin"
             className="inline-flex items-center gap-1.5 hover:text-[#0ac8b9] transition-colors uppercase tracking-wider font-semibold"
           >

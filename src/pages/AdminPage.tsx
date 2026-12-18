@@ -16,6 +16,7 @@ import {
   Github,
   Layers,
   Swords,
+  BookOpen,
 } from 'lucide-react';
 import { championService } from '../services/championService';
 import type {
@@ -29,15 +30,22 @@ import { SafeImage } from '../components/SafeImage';
 import { RoleIcon } from '../components/RoleIcon';
 import { ChampionFormModal } from '../components/admin/ChampionFormModal';
 import { CollectionFormModal } from '../components/admin/CollectionFormModal';
+import { LoreStudioPanel } from '../components/admin/LoreStudioPanel';
 import { JsonPreviewModal } from '../components/admin/JsonPreviewModal';
 
-type AdminTab = 'champions' | 'collections';
+type AdminTab = 'champions' | 'collections' | 'lore';
 
 export function AdminPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState<AdminTab>(
-    searchParams.get('tab') === 'collections' ? 'collections' : 'champions'
-  );
+  const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    const t = searchParams.get('tab');
+    if (t === 'collections') return 'collections';
+    if (t === 'lore') return 'lore';
+    return 'champions';
+  });
+  const [loreInitialCollectionId, setLoreInitialCollectionId] = useState<
+    string | null
+  >(() => searchParams.get('collection'));
   const [champions, setChampions] = useState<Champion[]>([]);
   const [collections, setCollections] = useState<SkinCollection[]>([]);
   const [loading, setLoading] = useState(true);
@@ -93,11 +101,15 @@ export function AdminPage() {
     void loadData();
   }, []);
 
-  // Support deep link /admin?edit=<id> or /admin?tab=collections
+  // Support deep link /admin?edit=<id>, /admin?tab=collections, /admin?tab=lore&collection=<id>
   useEffect(() => {
     const tabParam = searchParams.get('tab');
+    const colParam = searchParams.get('collection');
     if (tabParam === 'collections') {
       setActiveTab('collections');
+    } else if (tabParam === 'lore') {
+      setActiveTab('lore');
+      if (colParam) setLoreInitialCollectionId(colParam);
     }
 
     const editId = searchParams.get('edit');
@@ -296,7 +308,7 @@ export function AdminPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {activeTab === 'champions' ? (
+            {activeTab === 'champions' && (
               <button
                 type="button"
                 onClick={() => {
@@ -308,7 +320,8 @@ export function AdminPage() {
                 <Plus className="w-4 h-4" />
                 Thêm tướng mới
               </button>
-            ) : (
+            )}
+            {activeTab === 'collections' && (
               <button
                 type="button"
                 onClick={() => {
@@ -433,14 +446,14 @@ export function AdminPage() {
         </div>
 
         {/* Admin Workspace Switcher Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/10">
+        <div className="flex items-center gap-2 border-b border-white/10 overflow-x-auto">
           <button
             type="button"
             onClick={() => {
               setActiveTab('champions');
               setSearch('');
             }}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-colors ${
+            className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider border-b-2 whitespace-nowrap transition-colors ${
               activeTab === 'champions'
                 ? 'border-[#0bc6e3] text-white'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -456,7 +469,7 @@ export function AdminPage() {
               setActiveTab('collections');
               setSearch('');
             }}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-colors ${
+            className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider border-b-2 whitespace-nowrap transition-colors ${
               activeTab === 'collections'
                 ? 'border-[#c8aa6e] text-[#f0e6d2]'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -464,6 +477,22 @@ export function AdminPage() {
           >
             <Layers className="w-4 h-4" />
             Quản lý Bộ sưu tập / Dòng trang phục ({collections.length})
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('lore');
+              setSearch('');
+            }}
+            className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider border-b-2 whitespace-nowrap transition-colors ${
+              activeTab === 'lore'
+                ? 'border-purple-400 text-purple-200'
+                : 'border-transparent text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            Xây dựng Cốt truyện (Lore Studio)
           </button>
         </div>
 
@@ -750,6 +779,18 @@ export function AdminPage() {
 
                           <td className="py-3.5 px-4">
                             <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setLoreInitialCollectionId(col.id);
+                                  setActiveTab('lore');
+                                }}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-[11px] font-bold uppercase tracking-wider rounded transition-colors"
+                                title="Xây dựng cốt truyện & phân cấp chức vị"
+                              >
+                                <BookOpen className="w-3.5 h-3.5" />
+                                Cốt truyện
+                              </button>
                               <Link
                                 to={`/collections?collection=${encodeURIComponent(col.id)}`}
                                 className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded transition-colors"
@@ -786,6 +827,20 @@ export function AdminPage() {
               </table>
             </div>
           </div>
+        )}
+
+        {/* TAB 3: LORE STUDIO (WORLDBUILDING & HIERARCHY) */}
+        {activeTab === 'lore' && (
+          <LoreStudioPanel
+            collections={collections}
+            champions={champions}
+            initialCollectionId={loreInitialCollectionId}
+            onSaved={async (msg) => {
+              showToast('success', msg);
+              await loadData();
+            }}
+            onError={(msg) => showToast('error', msg)}
+          />
         )}
       </div>
 

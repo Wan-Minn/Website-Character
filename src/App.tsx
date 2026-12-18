@@ -4,6 +4,8 @@ import { Footer } from './components/Footer';
 import { ChampionListPage } from './pages/ChampionListPage';
 import { ChampionDetailPage } from './pages/ChampionDetailPage';
 import { CollectionsPage } from './pages/CollectionsPage';
+import { UniverseListPage } from './pages/UniverseListPage';
+import { UniverseDetailPage } from './pages/UniverseDetailPage';
 import { AdminPage } from './pages/AdminPage';
 
 export function App() {
@@ -16,6 +18,8 @@ export function App() {
             <Route path="/" element={<ChampionListPage />} />
             <Route path="/champions/:slug" element={<ChampionDetailPage />} />
             <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/universe" element={<UniverseListPage />} />
+            <Route path="/universe/:slug" element={<UniverseDetailPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -33,6 +33,64 @@ export const SKIN_RARITIES: SkinRarity[] = [
   'Trác Việt',
 ];
 
+export interface UniverseFactionRank {
+  id: string;
+  level: number;
+  title: string;
+  description?: string;
+  badgeColor?: string;
+  /**
+   * Danh sách ID chức vị cấp trên trực tiếp.
+   * - Rỗng / undefined: mặc định trực thuộc tất cả chức vị ở tầng trên liền kề.
+   * - 1 ID: chỉ thuộc nhánh của chức vị đó (hiển thị lồng ngay dưới nhánh đó).
+   * - Nhiều ID: thuộc nhiều nhánh cấp trên được chọn (hội tụ ở tầng chung).
+   */
+  parentRankIds?: string[];
+}
+
+export interface UniverseFaction {
+  id: string;
+  name: string;
+  motto?: string;
+  description: string;
+  color?: string;
+  logoUrl?: string;
+  ranks: UniverseFactionRank[];
+}
+
+export interface UniverseChapter {
+  id: string;
+  order: number;
+  eraLabel: string;
+  title: string;
+  summary: string;
+  content: string;
+  imageUrl?: string;
+}
+
+export interface UniverseCharacterEntry {
+  id: string;
+  championId: string;
+  skinId?: string;
+  factionId: string;
+  rankId: string;
+  universeTitle: string;
+  roleSummary?: string;
+  story: string;
+  relations?: string;
+}
+
+export interface UniverseLore {
+  tagline: string;
+  worldPremise: string;
+  eraName?: string;
+  powerSystem?: string;
+  factions: UniverseFaction[];
+  chapters: UniverseChapter[];
+  characters: UniverseCharacterEntry[];
+  updatedAt?: string;
+}
+
 export interface SkinCollection {
   id: string;
   slug: string;
@@ -40,6 +98,7 @@ export interface SkinCollection {
   description: string;
   bannerUrl: string;
   accentColor?: string;
+  lore?: UniverseLore;
   updatedAt: string;
 }
 

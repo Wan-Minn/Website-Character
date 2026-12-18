@@ -50,6 +50,18 @@ export function Navbar() {
               Bộ sưu tập
             </NavLink>
             <NavLink
+              to="/universe"
+              className={({ isActive }) =>
+                `px-4 py-2 text-xs font-bold tracking-[0.14em] uppercase transition-colors border-b-2 ${
+                  isActive
+                    ? 'text-[#f0e6d2] border-[#c8aa6e]'
+                    : 'text-slate-300 border-transparent hover:text-white hover:border-white/30'
+                }`
+              }
+            >
+              Vũ trụ
+            </NavLink>
+            <NavLink
               to="/admin"
               className={({ isActive }) =>
                 `px-4 py-2 text-xs font-bold tracking-[0.14em] uppercase transition-colors border-b-2 ${
@@ -108,6 +120,17 @@ export function Navbar() {
             }
           >
             Bộ sưu tập trang phục
+          </NavLink>
+          <NavLink
+            to="/universe"
+            onClick={() => setMobileOpen(false)}
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded text-xs font-bold uppercase tracking-wider ${
+                isActive ? 'bg-[#c8aa6e]/20 text-[#f0e6d2]' : 'text-slate-300'
+              }`
+            }
+          >
+            Vũ trụ & Cốt truyện
           </NavLink>
           <NavLink
             to="/admin"

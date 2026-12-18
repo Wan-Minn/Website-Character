@@ -4,6 +4,7 @@ import type {
   ChampionInput,
   SkinCollection,
   SkinCollectionInput,
+  UniverseLore,
 } from '../types/champion';
 import { resolveAssetUrl } from '../utils/assetUrl';
 import { slugify } from '../utils/slug';
@@ -12,11 +13,61 @@ const STORAGE_KEY = 'demo_character_db_v1';
 
 let memoryCache: ChampionDatabase | null = null;
 
+export function createEmptyUniverseLore(
+  collection?: Partial<SkinCollection>
+): UniverseLore {
+  return {
+    tagline: collection?.name
+      ? `Biên niên sử vũ trụ ${collection.name}`
+      : 'Biên niên sử dòng trang phục',
+    worldPremise:
+      collection?.description ||
+      'Viết lại bối cảnh thế giới, quy luật tồn tại và xung đột trung tâm của dòng trang phục này.',
+    eraName: 'Kỷ nguyên Khởi Nguyên',
+    powerSystem: 'Cổ vật / Nguồn năng lượng đặc trưng',
+    factions: [],
+    chapters: [],
+    characters: [],
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function normalizeUniverseLore(
+  raw: UniverseLore | undefined,
+  collection?: Partial<SkinCollection>
+): UniverseLore | undefined {
+  if (!raw) return undefined;
+  return {
+    tagline: raw.tagline || `Biên niên sử vũ trụ ${collection?.name || ''}`.trim(),
+    worldPremise: raw.worldPremise || collection?.description || '',
+    eraName: raw.eraName || '',
+    powerSystem: raw.powerSystem || '',
+    factions: Array.isArray(raw.factions)
+      ? raw.factions.map((f) => ({
+          ...f,
+          ranks: Array.isArray(f.ranks)
+            ? [...f.ranks].sort((a, b) => a.level - b.level)
+            : [],
+        }))
+      : [],
+    chapters: Array.isArray(raw.chapters)
+      ? [...raw.chapters].sort((a, b) => a.order - b.order)
+      : [],
+    characters: Array.isArray(raw.characters) ? raw.characters : [],
+    updatedAt: raw.updatedAt,
+  };
+}
+
 function normalizeDatabase(raw: ChampionDatabase): ChampionDatabase {
   return {
-    version: raw.version || '1.1.0',
+    version: raw.version || '1.2.0',
     updatedAt: raw.updatedAt || new Date().toISOString(),
-    collections: Array.isArray(raw.collections) ? raw.collections : [],
+    collections: Array.isArray(raw.collections)
+      ? raw.collections.map((c) => ({
+          ...c,
+          lore: normalizeUniverseLore(c.lore, c),
+        }))
+      : [],
     champions: Array.isArray(raw.champions) ? raw.champions : [],
   };
 }
@@ -69,7 +120,7 @@ function createUniqueSlug<T extends { id: string; slug: string }>(
 }
 
 /**
- * Service lớp dữ liệu cho toàn bộ ứng dụng (Tướng + Bộ sưu tập dòng trang phục).
+ * Service lớp dữ liệu cho toàn bộ ứng dụng (Tướng + Bộ sưu tập + Vũ trụ Cốt truyện).
  * Hiện tại dùng JSON tĩnh (`public/data/champions.json`) kết hợp `localStorage` để CRUD trên Frontend.
  * Khi kết nối Backend sau này, chỉ cần thay thế phần đọc/ghi trong file này bằng HTTP fetch tới API.
  */
@@ -179,10 +230,15 @@ export const championService = {
     });
   },
 
-  // --- SKIN COLLECTIONS CRUD ---
+  // --- SKIN COLLECTIONS & UNIVERSE LORE CRUD ---
   async listCollections(): Promise<SkinCollection[]> {
     const db = await this.getDatabase();
     return [...db.collections].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  },
+
+  async getCollectionBySlug(slug: string): Promise<SkinCollection | null> {
+    const db = await this.getDatabase();
+    return db.collections.find((c) => c.slug === slug || c.id === slug) ?? null;
   },
 
   async createCollection(input: SkinCollectionInput): Promise<SkinCollection> {
@@ -193,6 +249,7 @@ export const championService = {
       ...input,
       id: slug,
       slug,
+      lore: input.lore ?? createEmptyUniverseLore(input),
       updatedAt: now,
     };
     writeLocalStorage({
@@ -212,12 +269,44 @@ export const championService = {
     if (index === -1) {
       throw new Error('Không tìm thấy dòng trang phục cần cập nhật');
     }
+    const existing = db.collections[index];
     const now = new Date().toISOString();
     const slug = createUniqueSlug(input.slug || input.name, db.collections, id);
     const updated: SkinCollection = {
+      ...existing,
       ...input,
       id,
       slug,
+      lore: input.lore ?? existing.lore,
+      updatedAt: now,
+    };
+    const nextCollections = [...db.collections];
+    nextCollections[index] = updated;
+    writeLocalStorage({
+      ...db,
+      updatedAt: now,
+      collections: nextCollections,
+    });
+    return updated;
+  },
+
+  async updateCollectionLore(
+    collectionId: string,
+    lore: UniverseLore
+  ): Promise<SkinCollection> {
+    const db = await this.getDatabase();
+    const index = db.collections.findIndex((c) => c.id === collectionId);
+    if (index === -1) {
+      throw new Error('Không tìm thấy dòng trang phục để lưu cốt truyện');
+    }
+    const now = new Date().toISOString();
+    const existing = db.collections[index];
+    const updated: SkinCollection = {
+      ...existing,
+      lore: {
+        ...lore,
+        updatedAt: now,
+      },
       updatedAt: now,
     };
     const nextCollections = [...db.collections];
@@ -259,7 +348,7 @@ export const championService = {
     if (Array.isArray(parsed)) {
       const current = await this.getDatabase();
       nextDb = {
-        version: '1.1.0',
+        version: '1.2.0',
         updatedAt: now,
         collections: current.collections,
         champions: parsed,

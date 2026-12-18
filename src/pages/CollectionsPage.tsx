@@ -462,10 +462,18 @@ export function CollectionsPage() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 shrink-0 text-left sm:text-right">
-                    <span className="inline-block px-3 py-1 bg-[#060e1f]/90 border border-[#c8aa6e]/40 text-xs font-bold uppercase tracking-wider text-[#f0e6d2]">
+                  <div className="relative z-10 shrink-0 flex flex-wrap items-center gap-2.5">
+                    <span className="inline-block px-3 py-1.5 bg-[#060e1f]/90 border border-[#c8aa6e]/40 text-xs font-bold uppercase tracking-wider text-[#f0e6d2]">
                       {section.items.length} trang phục
                     </span>
+                    {section.id !== 'standalone' && (
+                      <Link
+                        to={`/universe/${encodeURIComponent(section.id)}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#c8aa6e] hover:bg-[#d8be86] text-[#0a1428] text-xs font-extrabold uppercase tracking-wider transition-colors"
+                      >
+                        Đọc Cốt truyện & Phân cấp →
+                      </Link>
+                    )}
                   </div>
                 </div>
 

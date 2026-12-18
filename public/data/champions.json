@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updatedAt": "2026-12-16T09:00:00.000Z",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-18T02:30:00.000Z",
   "champions": [
     {
       "id": "aatrox",
@@ -791,7 +791,74 @@
       "description": "Những vệ thần mang trong mình cổ vật gốm sứ men lam truyền thống và sức mạnh của Thập Nhị Linh Thú.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_29.jpg",
       "accentColor": "#38bdf8",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Cổ vật men lam phong ấn linh hồn Thập Nhị Linh Thú",
+        "eraName": "Đông Phương Cổ Tự • Thập Nhị Linh Thú",
+        "powerSystem": "Cổ Vật Sứ Thanh Hoa & Ấn Ký Linh Thú",
+        "worldPremise": "Mười hai cổ vật gốm sứ men lam lưu giữ sức mạnh của các Thần Thú Thượng Cổ được giao cho những hộ vệ tinh anh bảo tồn. Khi phong ấn rạn nứt, các hộ vệ phải đánh thức linh thú bên trong cổ vật để ngăn tà ma thoát ra thế gian.",
+        "factions": [
+          {
+            "id": "porcelain-guild",
+            "name": "Hội Hộ Vệ Cổ Vật Sứ Thanh Hoa",
+            "motto": "Men lam bất diệt, linh thú trường tồn",
+            "description": "Tổ chức bí mật gìn giữ 12 bảo vật Sứ Thanh Hoa qua hàng ngàn năm lịch sử.",
+            "color": "#38bdf8",
+            "ranks": [
+              {
+                "id": "porcelain-emissary",
+                "level": 1,
+                "title": "Thánh Sứ Thượng Cổ",
+                "description": "Người nắm giữ cổ vật trung tâm và điều phối nghi lễ phong ấn.",
+                "badgeColor": "#f59e0b"
+              },
+              {
+                "id": "porcelain-guardian",
+                "level": 2,
+                "title": "Hộ Vệ Linh Thú",
+                "description": "Chiến binh kế thừa trực tiếp linh hồn của một trong 12 linh thú.",
+                "badgeColor": "#38bdf8"
+              }
+            ]
+          }
+        ],
+        "chapters": [
+          {
+            "id": "porcelain-ch-1",
+            "order": 1,
+            "eraLabel": "Chương I • Khai Ấn",
+            "title": "Thức Tỉnh Cổ Vật Bạch Thỏ",
+            "summary": "Lux kế thừa bình sứ men lam mang linh hồn Thỏ Ngọc, mở ra hành trình bảo vệ Thập Nhị Bảo Vật.",
+            "content": "Trong bảo tàng cổ tự phủ đầy sương trắng, bình sứ men lam phát sáng trước ánh nhìn của Lux. Linh hồn Thỏ Ngọc không chỉ ban cho cô khả năng điều khiển tinh hoa ánh sáng thuần khiết, mà còn gửi gắm trách nhiệm hàn gắn vết nứt phong ấn cổ xưa.\n\nKhi năng lượng cổ vật đạt tới cảnh giới Hàng Hiệu, toàn bộ hoa văn men lam hóa thành giáp trụ rực rỡ bảo vệ thế gian khỏi tai ương.",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_29.jpg"
+          }
+        ],
+        "characters": [
+          {
+            "id": "porcelain-char-lux-prestige",
+            "championId": "lux",
+            "skinId": "lux-skin-40",
+            "factionId": "porcelain-guild",
+            "rankId": "porcelain-emissary",
+            "universeTitle": "Thánh Sứ Ngọc Thố Hoàng Kim",
+            "roleSummary": "Người giữ nghi lễ phong ấn tối cao của Hội Sứ Thanh Hoa",
+            "story": "Sau khi vượt qua thử thách tâm linh của cổ vật, Lux bước vào trạng thái Thánh Sứ hoàn mỹ, kết hợp ánh sáng vàng kim cùng họa tiết men lam bất diệt.",
+            "relations": "Kế thừa trực tiếp di sản của thế hệ Hộ Vệ đi trước."
+          },
+          {
+            "id": "porcelain-char-lux",
+            "championId": "lux",
+            "skinId": "lux-skin-29",
+            "factionId": "porcelain-guild",
+            "rankId": "porcelain-guardian",
+            "universeTitle": "Hộ Vệ Cổ Vật Bạch Thỏ",
+            "roleSummary": "Người bảo vệ bảo vật thứ tư trong Thập Nhị Linh Thú",
+            "story": "Dù tuổi đời còn trẻ nhất hội, Lux sở hữu tấm lòng thuần khiết khiến linh hồn Bạch Thỏ tự nguyện cộng hưởng và trao toàn bộ linh lực.",
+            "relations": "Đồng hành cùng các Hộ Vệ Linh Thú khác."
+          }
+        ],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "hac-tinh",
@@ -800,7 +867,83 @@
       "description": "Cuộc chiến vĩnh hằng giữa những thực thể Vũ Trụ bảo vệ thiên hà và thế lực Hắc Tinh hủy diệt mọi vì sao.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_17.jpg",
       "accentColor": "#a855f7",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Ánh sáng tạo hóa hay Hư vô nuốt chửng mọi vì sao",
+        "eraName": "Thiên Hà Vô Tận • Kỷ Nguyên Sáng Thế",
+        "powerSystem": "Lõi Vũ Trụ & Trọng Lực Hắc Tinh",
+        "worldPremise": "Giữa khoảng không bất tận của vũ trụ, hai thái cực đối nghịch luôn giằng xé: các Nữ Thần Vũ Trụ kiến tạo thiên hà mới, và thực thể Hắc Tinh xóa sổ mọi tồn tại thành tro bụi.",
+        "factions": [
+          {
+            "id": "cosmic-court",
+            "name": "Triều Đình Vũ Trụ",
+            "motto": "Mọi tinh cầu đều xứng đáng tỏa sáng",
+            "description": "Những thực thể ánh sao kiến tạo và duy trì sự sống khắp ngân hà.",
+            "color": "#38bdf8",
+            "ranks": [
+              {
+                "id": "cosmic-sovereign",
+                "level": 1,
+                "title": "Nữ Thần Sáng Thế",
+                "description": "Thực thể tối cao dệt nên các chòm sao mới.",
+                "badgeColor": "#38bdf8"
+              }
+            ]
+          },
+          {
+            "id": "darkstar-abyss",
+            "name": "Vực Thẳm Hắc Tinh",
+            "motto": "Sự im lặng tuyệt đối là kết cục duy nhất",
+            "description": "Thế lực trọng lực đen nuốt chửng mọi ánh sáng và ký ức vũ trụ.",
+            "color": "#a855f7",
+            "ranks": [
+              {
+                "id": "darkstar-empress",
+                "level": 1,
+                "title": "Chúa Tể Hủy Diệt",
+                "description": "Kẻ mang quyền năng sụp đổ cả một thiên hà.",
+                "badgeColor": "#a855f7"
+              }
+            ]
+          }
+        ],
+        "chapters": [
+          {
+            "id": "ds-ch-1",
+            "order": 1,
+            "eraLabel": "Chương I • Phân Ly",
+            "title": "Hai Nửa Của Một Vì Sao",
+            "summary": "Từ cùng một nguồn sáng nguyên thủy, Lux hóa thân thành hai thực thể đối lập: Vũ Trụ và Hắc Tinh.",
+            "content": "Khi hố đen cổ đại va chạm với trung tâm Triều Đình Vũ Trụ, bản thể của Lux bị xé làm hai định mệnh không thể dung hòa.\n\nMột nửa trở thành Nữ Thần Vũ Trụ kiên định thắp sáng từng cụm sao mới; nửa còn lại bị Hắc Tinh tha hóa thành Vũ Trụ Hủy Diệt, khao khát đưa toàn bộ ngân hà trở về hư vô tĩnh lặng.",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_17.jpg"
+          }
+        ],
+        "characters": [
+          {
+            "id": "ds-char-lux-cosmic",
+            "championId": "lux",
+            "skinId": "lux-skin-18",
+            "factionId": "cosmic-court",
+            "rankId": "cosmic-sovereign",
+            "universeTitle": "Nữ Thần Kiến Tạo Thiên Hà",
+            "roleSummary": "Người bảo hộ Trật tự Ánh Sáng",
+            "story": "Với cây quyền trượng chứa đựng tinh tú sơ khai, Lux Vũ Trụ không ngừng tái sinh những hành tinh đã lụi tàn và chống lại bóng tối lan tràn.",
+            "relations": "Đối trọng vĩnh hằng với bản thể Hắc Tinh của chính mình."
+          },
+          {
+            "id": "ds-char-lux-dark",
+            "championId": "lux",
+            "skinId": "lux-skin-17",
+            "factionId": "darkstar-abyss",
+            "rankId": "darkstar-empress",
+            "universeTitle": "Nữ Hoàng Trọng Lực Đen",
+            "roleSummary": "Kẻ hủy diệt các chòm sao",
+            "story": "Tin rằng mọi tồn tại đều dẫn đến đau khổ, Lux Vũ Trụ Hủy Diệt dùng hố đen xóa bỏ mọi tinh cầu như một ân huệ tàn khốc.",
+            "relations": "Kẻ thù truyền kiếp của Triều Đình Vũ Trụ."
+          }
+        ],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "ve-binh-tinh-tu",
@@ -809,7 +952,101 @@
       "description": "Những chiến binh được Ánh Sao Đầu Tiên lựa chọn, mang trọng trách bảo vệ vũ trụ trước bóng tối.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg",
       "accentColor": "#ec4899",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Ánh Sao Đầu Tiên lựa chọn những trái tim rực cháy nhất",
+        "eraName": "Thành Phố Valoran • Kỷ Nguyên Ánh Sao",
+        "powerSystem": "Ngọc Tinh Tú & Khế Ước Ánh Sao Đầu Tiên",
+        "worldPremise": "Trong một đô thị hiện đại ẩn chứa mối đe dọa từ không gian sâu thẳm, Ánh Sao Đầu Tiên tuyển chọn các thiếu nữ và chiến binh mang sức mạnh tinh tú để bảo vệ vũ trụ khỏi thế lực Hắc Ám, dù cái giá phải trả là sự cô độc và nguy cơ lụi tàn.",
+        "factions": [
+          {
+            "id": "sg-order",
+            "name": "Đội Vệ Binh Tinh Tú Valoran",
+            "motto": "Ánh sáng không bao giờ tắt khi chúng ta còn sát cánh",
+            "description": "Lực lượng nòng cốt bảo vệ Thành Phố Valoran trước các cuộc xâm lăng của sinh vật hư vô và những vệ binh sa ngã.",
+            "color": "#ec4899",
+            "ranks": [
+              {
+                "id": "sg-leader",
+                "level": 1,
+                "title": "Đội Trưởng Tiền Tuyến",
+                "description": "Người dẫn dắt tinh thần và chỉ huy chiến thuật toàn đội.",
+                "badgeColor": "#f59e0b"
+              },
+              {
+                "id": "sg-veteran",
+                "level": 2,
+                "title": "Chiến Binh Tinh Tú",
+                "description": "Thành viên chính thức nắm giữ sức mạnh tinh tú thuần khiết.",
+                "badgeColor": "#ec4899"
+              },
+              {
+                "id": "sg-rookie",
+                "level": 3,
+                "title": "Vệ Binh Tân Tuyển",
+                "description": "Những người mới thức tỉnh sức mạnh đang học cách kiểm soát ánh sao.",
+                "badgeColor": "#38bdf8"
+              }
+            ]
+          }
+        ],
+        "chapters": [
+          {
+            "id": "sg-ch-1",
+            "order": 1,
+            "eraLabel": "Chương I • Khởi Nguyên",
+            "title": "Lời Thề Dưới Mưa Sao Băng",
+            "summary": "Ahri tập hợp những vệ binh thế hệ mới tại Thành Phố Valoran sau biến cố mất đi đồng đội cũ.",
+            "content": "Đêm Valoran rực sáng bởi một trận mưa sao băng kỳ lạ, nhưng chỉ những người mang ấn ký tinh tú mới nhận ra đó là tín hiệu cầu cứu từ rìa thiên hà.\n\nTừng mất đi những người bạn thân thiết trong quá khứ, Ahri thề rằng sẽ không để bất kỳ thành viên nào trong đội mới của mình phải gục ngã thêm lần nào nữa. Cô tìm đến Lux và Akali — những tâm hồn vừa khao khát tự do vừa gánh trên vai định mệnh bảo vệ nhân loại.",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg"
+          },
+          {
+            "id": "sg-ch-2",
+            "order": 2,
+            "eraLabel": "Chương II • Thử Thách",
+            "title": "Bóng Tối Giữa Ánh Hào Quang",
+            "summary": "Akali đối mặt với sự giằng xé giữa ánh sáng Vệ Binh và bóng tối ẩn sâu trong tâm trí.",
+            "content": "Khi làn sóng quái vật không gian tràn xuống bến cảng Valoran, Lux là người đầu tiên thắp sáng bầu trời bằng quyền trượng ánh sao, mở đường cho toàn đội phản công.\n\nTuy nhiên, ở tuyến đầu, Akali cảm nhận được sức mạnh hắc ám đang cố xâm thực ấn ký của mình. Nhờ sự tin tưởng tuyệt đối từ Ahri và đồng đội, cô biến chính sự hoài nghi thành lưỡi kiếm sắc bén nhất để bảo vệ thành phố.",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_61.jpg"
+          }
+        ],
+        "characters": [
+          {
+            "id": "sg-char-ahri",
+            "championId": "ahri",
+            "skinId": "ahri-skin-14",
+            "factionId": "sg-order",
+            "rankId": "sg-leader",
+            "universeTitle": "Đội Trưởng Ngôi Sao Hoàng Hôn",
+            "roleSummary": "Chỉ huy tối cao của tiểu đội Vệ Binh Valoran",
+            "story": "Là một cựu binh từng chứng kiến đồng đội tan biến, Ahri khoác lên vẻ ngoài tự tin và quyến rũ để che giấu nỗi lo âu. Cô dẫn dắt đội bằng sự quyết đoán, luôn đặt an toàn của từng thành viên lên trên mệnh lệnh của Ánh Sao Đầu Tiên.",
+            "relations": "Người dẫn dắt của Lux và đồng đội tin cậy của Akali."
+          },
+          {
+            "id": "sg-char-akali",
+            "championId": "akali",
+            "skinId": "akali-skin-61",
+            "factionId": "sg-order",
+            "rankId": "sg-veteran",
+            "universeTitle": "Lưỡi Kiếm Tinh Tú Bóng Đêm",
+            "roleSummary": "Tiên phong đột kích và trinh sát tầm gần",
+            "story": "Akali không tin vào những lời hứa hẹn hào nhoáng về định mệnh anh hùng. Cô chiến đấu vì những người bạn đứng ngay cạnh mình, sẵn sàng đi qua ranh giới giữa ánh sáng và bóng tối để dọn sạch hiểm họa.",
+            "relations": "Bạn thân của Kai’Sa, luôn hỗ trợ thầm lặng cho Ahri."
+          },
+          {
+            "id": "sg-char-lux",
+            "championId": "lux",
+            "skinId": "lux-skin-6",
+            "factionId": "sg-order",
+            "rankId": "sg-rookie",
+            "universeTitle": "Ngọn Hải Đăng Hy Vọng",
+            "roleSummary": "Pháp sư hỗ trợ và kết nối tinh thần cả đội",
+            "story": "Lạc quan, nhiệt huyết và đôi lúc vụng về, Lux là tia nắng giữ cho cả đội không đánh mất hy vọng ngay cả trong những trận chiến tuyệt vọng nhất.",
+            "relations": "Học trò và nguồn động viên tinh thần của Ahri."
+          }
+        ],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "huyet-nguyet",
@@ -818,7 +1055,17 @@
       "description": "Giáo phái mặt nạ Ionia tôn thờ ác quỷ dưới ánh trăng máu rực đỏ, nơi linh hồn và bóng tối hòa làm một.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_7.jpg",
       "accentColor": "#ef4444",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Biên niên sử vũ trụ Huyết Nguyệt",
+        "worldPremise": "Giáo phái mặt nạ Ionia tôn thờ ác quỷ dưới ánh trăng máu rực đỏ, nơi linh hồn và bóng tối hòa làm một.",
+        "eraName": "Thế giới Huyết Nguyệt",
+        "powerSystem": "Chưa thiết lập hệ thống sức mạnh",
+        "factions": [],
+        "chapters": [],
+        "characters": [],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "sieu-pham",
@@ -827,7 +1074,17 @@
       "description": "Thế giới tương lai cyberpunk với những chiến binh được cường hóa công nghệ cao và lưỡi kiếm năng lượng.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_2.jpg",
       "accentColor": "#06b6d4",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Biên niên sử vũ trụ SIÊU PHẨM",
+        "worldPremise": "Thế giới tương lai cyberpunk với những chiến binh được cường hóa công nghệ cao và lưỡi kiếm năng lượng.",
+        "eraName": "Thế giới SIÊU PHẨM",
+        "powerSystem": "Chưa thiết lập hệ thống sức mạnh",
+        "factions": [],
+        "chapters": [],
+        "characters": [],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "cao-boi",
@@ -836,7 +1093,17 @@
       "description": "Miền viễn tây rực lửa địa ngục nơi những tay súng, kiếm khách và ác quỷ đối đầu giữa sa mạc hoang tàn.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_21.jpg",
       "accentColor": "#f59e0b",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Biên niên sử vũ trụ Cao Bồi",
+        "worldPremise": "Miền viễn tây rực lửa địa ngục nơi những tay súng, kiếm khách và ác quỷ đối đầu giữa sa mạc hoang tàn.",
+        "eraName": "Thế giới Cao Bồi",
+        "powerSystem": "Chưa thiết lập hệ thống sức mạnh",
+        "factions": [],
+        "chapters": [],
+        "characters": [],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     },
     {
       "id": "kda",
@@ -845,7 +1112,17 @@
       "description": "Nhóm nhạc pop toàn cầu đình đám khuấy đảo sân khấu thế giới với phong cách thời thượng rực sáng.",
       "bannerUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_15.jpg",
       "accentColor": "#c084fc",
-      "updatedAt": "2026-12-16T09:00:00.000Z"
+      "updatedAt": "2026-12-16T09:00:00.000Z",
+      "lore": {
+        "tagline": "Biên niên sử vũ trụ K/DA",
+        "worldPremise": "Nhóm nhạc pop toàn cầu đình đám khuấy đảo sân khấu thế giới với phong cách thời thượng rực sáng.",
+        "eraName": "Thế giới K/DA",
+        "powerSystem": "Chưa thiết lập hệ thống sức mạnh",
+        "factions": [],
+        "chapters": [],
+        "characters": [],
+        "updatedAt": "2026-12-18T02:30:00.000Z"
+      }
     }
   ]
 }
