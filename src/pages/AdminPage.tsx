@@ -262,6 +262,25 @@ export function AdminPage() {
     }
   };
 
+  const handleSyncChampions = async () => {
+    try {
+      const { addedChampions, addedSkins } =
+        await championService.syncChampionsFromSeed();
+      showToast(
+        'success',
+        addedChampions > 0 || addedSkins > 0
+          ? `Đã đồng bộ thêm ${addedChampions} tướng và ${addedSkins} trang phục (Vũ trụ được giữ nguyên)`
+          : 'Danh sách tướng đã đồng bộ mới nhất với champions.json'
+      );
+      await loadData();
+    } catch (err: unknown) {
+      showToast(
+        'error',
+        err instanceof Error ? err.message : 'Lỗi đồng bộ từ champions.json'
+      );
+    }
+  };
+
   const handleResetDefault = async () => {
     if (
       !window.confirm(
@@ -398,14 +417,25 @@ export function AdminPage() {
           </div>
 
           {hasLocalEdits && (
-            <button
-              type="button"
-              onClick={handleResetDefault}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-600 hover:border-red-400 text-slate-300 hover:text-red-300 text-xs font-bold uppercase tracking-wider shrink-0"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Khôi phục JSON gốc
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleSyncChampions}
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#0bc6e3]/50 bg-[#0bc6e3]/10 hover:bg-[#0bc6e3]/20 text-[#0bc6e3] text-xs font-bold uppercase tracking-wider"
+                title="Chỉ thêm tướng & skin mới từ champions.json, giữ nguyên toàn bộ phần Vũ trụ đã sửa"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Đồng bộ Tướng mới (Giữ Vũ trụ)
+              </button>
+              <button
+                type="button"
+                onClick={handleResetDefault}
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-600 hover:border-red-400 text-slate-300 hover:text-red-300 text-xs font-bold uppercase tracking-wider"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Khôi phục JSON gốc
+              </button>
+            </div>
           )}
         </div>
 

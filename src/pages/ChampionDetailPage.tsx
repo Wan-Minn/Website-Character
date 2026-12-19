@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -31,6 +31,32 @@ export function ChampionDetailPage() {
     url: string;
     title: string;
   } | null>(null);
+  const skinStripRef = useRef<HTMLDivElement | null>(null);
+  const skinBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const skinsSectionRef = useRef<HTMLElement | null>(null);
+
+  const orderedSkins = useMemo(() => {
+    if (!champion) return [];
+    const list = champion.skins.length
+      ? [...champion.skins]
+      : [
+          {
+            id: 'default-splash',
+            name: `${champion.name} Mặc Định`,
+            splashUrl: champion.splashUrl,
+            thumbnailUrl: champion.splashUrl,
+            rarity: 'Mặc định',
+          },
+        ];
+    const defaultIdx = list.findIndex(
+      (s) => s.rarity === 'Mặc định' || s.id.endsWith('-skin-0')
+    );
+    if (defaultIdx > 0) {
+      const [def] = list.splice(defaultIdx, 1);
+      list.unshift(def);
+    }
+    return list;
+  }, [champion]);
 
   useEffect(() => {
     let active = true;
@@ -52,11 +78,6 @@ export function ChampionDetailPage() {
           db.champions.find((c) => c.slug === slug || c.id === slug) ?? null;
         setChampion(found);
         setCollections(db.collections);
-        const skinIdParam = searchParams.get('skin');
-        if (found && skinIdParam) {
-          const skinIdx = found.skins.findIndex((s) => s.id === skinIdParam);
-          if (skinIdx >= 0) setSelectedSkinIdx(skinIdx);
-        }
         setLoading(false);
       })
       .catch(() => {
@@ -69,7 +90,34 @@ export function ChampionDetailPage() {
     return () => {
       active = false;
     };
-  }, [slug, searchParams]);
+  }, [slug]);
+
+  useEffect(() => {
+    const skinIdParam = searchParams.get('skin');
+    if (skinIdParam && orderedSkins.length > 0) {
+      const skinIdx = orderedSkins.findIndex((s) => s.id === skinIdParam);
+      if (skinIdx >= 0) {
+        setSelectedSkinIdx(skinIdx);
+        requestAnimationFrame(() => {
+          skinsSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    }
+  }, [orderedSkins, searchParams]);
+
+  // Keep selected skin thumbnail horizontally visible inside the strip without jumping page scroll
+  useEffect(() => {
+    const strip = skinStripRef.current;
+    const btn = skinBtnRefs.current[selectedSkinIdx];
+    if (!strip || !btn) return;
+    if (selectedSkinIdx === 0) {
+      strip.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+    const targetLeft =
+      btn.offsetLeft - strip.clientWidth / 2 + btn.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [selectedSkinIdx, orderedSkins.length]);
 
   if (loading) {
     return (
@@ -109,17 +157,7 @@ export function ChampionDetailPage() {
   const skills = champion.skills;
   const activeSkill = skills[selectedSkillIdx] ?? skills[0];
 
-  const skins = champion.skins.length
-    ? champion.skins
-    : [
-      {
-        id: 'default-splash',
-        name: `${champion.name} Mặc Định`,
-        splashUrl: champion.splashUrl,
-        thumbnailUrl: champion.splashUrl,
-        rarity: 'Mặc định',
-      },
-    ];
+  const skins = orderedSkins;
   const activeSkin = skins[selectedSkinIdx] ?? skins[0];
 
   const handlePrevSkin = () => {
@@ -281,25 +319,59 @@ export function ChampionDetailPage() {
                 {activeSkill && (
                   <div>
                     <div className="relative aspect-video w-full border border-[#c8aa6e]/50 bg-[#060e1f] overflow-hidden shadow-2xl group">
-                      <SafeImage
-                        src={resolveAssetUrl(activeSkill.previewImageUrl)}
-                        alt={`Minh họa kỹ năng ${activeSkill.name}`}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        fallbackLabel={`Ảnh minh họa: ${activeSkill.name}`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLightboxImage({
-                            url: resolveAssetUrl(activeSkill.previewImageUrl),
-                            title: `${champion.name} - ${activeSkill.key}: ${activeSkill.name}`,
-                          })
-                        }
-                        className="absolute top-3 right-3 p-2 bg-[#060e1f]/80 hover:bg-[#c8aa6e] text-slate-200 hover:text-[#0a1428] border border-[#c8aa6e]/40 transition-colors opacity-85 hover:opacity-100"
-                        title="Phóng to ảnh minh họa"
-                      >
-                        <Maximize2 className="w-4 h-4" />
-                      </button>
+                      {activeSkill.previewImageUrl ? (
+                        <>
+                          <SafeImage
+                            src={resolveAssetUrl(activeSkill.previewImageUrl)}
+                            alt={`Minh họa kỹ năng ${activeSkill.name}`}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                            fallbackLabel={`Ảnh minh họa: ${activeSkill.name}`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxImage({
+                                url: resolveAssetUrl(activeSkill.previewImageUrl),
+                                title: `${champion.name} - ${activeSkill.key}: ${activeSkill.name}`,
+                              })
+                            }
+                            className="absolute top-3 right-3 p-2 bg-[#060e1f]/80 hover:bg-[#c8aa6e] text-slate-200 hover:text-[#0a1428] border border-[#c8aa6e]/40 transition-colors opacity-85 hover:opacity-100"
+                            title="Phóng to ảnh minh họa"
+                          >
+                            <Maximize2 className="w-4 h-4" />
+                          </button>
+                        </>
+                      ) : (
+                        <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                          <SafeImage
+                            src={resolveAssetUrl(champion.splashUrl)}
+                            alt={champion.name}
+                            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-[2px]"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#060e1f] via-[#060e1f]/70 to-[#060e1f]/80" />
+                          <div className="relative z-10 flex flex-col items-center max-w-md">
+                            <div className="w-20 h-20 border-2 border-[#c8aa6e] shadow-xl shadow-[#c8aa6e]/20 overflow-hidden bg-[#0a1428]">
+                              <SafeImage
+                                src={resolveAssetUrl(activeSkill.iconUrl)}
+                                alt={activeSkill.name}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <span className="mt-4 px-3 py-0.5 bg-[#c8aa6e]/15 border border-[#c8aa6e]/40 text-[10px] font-bold uppercase tracking-[0.2em] text-[#c8aa6e]">
+                              {activeSkill.key === 'NỘI TẠI'
+                                ? 'NỘI TẠI'
+                                : `CHIÊU ${activeSkill.key}`}
+                            </span>
+                            <p className="mt-2 text-lg font-black italic uppercase text-white">
+                              {activeSkill.name}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-400">
+                              Chưa gắn ảnh minh họa riêng — có thể thêm link ảnh
+                              chiêu thức trong trang Admin.
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Skill Details */}
@@ -343,7 +415,11 @@ export function ChampionDetailPage() {
       </section>
 
       {/* SECTION 3: TRANG PHỤC HIỆN CÓ */}
-      <section className="bg-white text-[#0a1428] py-16 sm:py-20">
+      <section
+        id="skins-section"
+        ref={skinsSectionRef}
+        className="bg-white text-[#0a1428] py-16 sm:py-20"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-[#0a1428]">
@@ -416,39 +492,44 @@ export function ChampionDetailPage() {
           </div>
 
           {/* Skin Thumbnail Strip */}
-          <div className="mt-6 flex items-start gap-4 overflow-x-auto pb-3 justify-start md:justify-center">
-            {skins.map((skin, idx) => {
-              const isSelected = idx === selectedSkinIdx;
-              return (
-                <button
-                  key={skin.id}
-                  type="button"
-                  onClick={() => setSelectedSkinIdx(idx)}
-                  className="w-32 sm:w-40 shrink-0 text-center group focus:outline-none"
-                >
-                  <div
-                    className={`aspect-video w-full overflow-hidden border-2 transition-all duration-200 ${isSelected
-                      ? 'border-[#c8aa6e] shadow-md scale-[1.02]'
-                      : 'border-transparent opacity-60 group-hover:opacity-100'
-                      }`}
+          <div ref={skinStripRef} className="mt-6 overflow-x-auto pb-3">
+            <div className="flex items-start gap-4 w-max mx-auto px-1">
+              {skins.map((skin, idx) => {
+                const isSelected = idx === selectedSkinIdx;
+                return (
+                  <button
+                    key={skin.id}
+                    ref={(el) => {
+                      skinBtnRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    onClick={() => setSelectedSkinIdx(idx)}
+                    className="w-32 sm:w-40 shrink-0 text-center group focus:outline-none"
                   >
-                    <SafeImage
-                      src={resolveAssetUrl(skin.thumbnailUrl || skin.splashUrl)}
-                      alt={skin.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <p
-                    className={`mt-2 text-[11px] font-bold uppercase tracking-wider leading-snug transition-colors ${isSelected
-                      ? 'text-[#c8aa6e]'
-                      : 'text-slate-500 group-hover:text-[#0a1428]'
-                      }`}
-                  >
-                    {skin.name}
-                  </p>
-                </button>
-              );
-            })}
+                    <div
+                      className={`aspect-video w-full overflow-hidden border-2 transition-all duration-200 ${isSelected
+                        ? 'border-[#c8aa6e] shadow-md scale-[1.02]'
+                        : 'border-transparent opacity-60 group-hover:opacity-100'
+                        }`}
+                    >
+                      <SafeImage
+                        src={resolveAssetUrl(skin.thumbnailUrl || skin.splashUrl)}
+                        alt={skin.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p
+                      className={`mt-2 text-[11px] font-bold uppercase tracking-wider leading-snug transition-colors ${isSelected
+                        ? 'text-[#c8aa6e]'
+                        : 'text-slate-500 group-hover:text-[#0a1428]'
+                        }`}
+                    >
+                      {skin.name}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -10,8 +10,41 @@ import { resolveAssetUrl } from '../utils/assetUrl';
 import { slugify } from '../utils/slug';
 
 const STORAGE_KEY = 'demo_character_db_v1';
+const SEED_SYNC_KEY = 'demo_character_seed_sync_v1';
 
 let memoryCache: ChampionDatabase | null = null;
+let seedSyncChecked = false;
+
+function mergeChampionsPreservingUniverse(
+  localDb: ChampionDatabase,
+  seedDb: ChampionDatabase
+): ChampionDatabase {
+  const seedById = new Map(seedDb.champions.map((c) => [c.id, c]));
+  const mergedChampions: Champion[] = localDb.champions.map((localChamp) => {
+    const seedChamp = seedById.get(localChamp.id);
+    if (!seedChamp) return localChamp;
+    const localSkinIds = new Set(localChamp.skins.map((s) => s.id));
+    const missingSkins = seedChamp.skins.filter((s) => !localSkinIds.has(s.id));
+    if (missingSkins.length === 0) return localChamp;
+    return {
+      ...localChamp,
+      skins: [...localChamp.skins, ...missingSkins],
+    };
+  });
+
+  const existingIds = new Set(mergedChampions.map((c) => c.id));
+  for (const seedChamp of seedDb.champions) {
+    if (!existingIds.has(seedChamp.id)) {
+      mergedChampions.push(seedChamp);
+    }
+  }
+
+  return normalizeDatabase({
+    ...localDb,
+    version: seedDb.version || localDb.version,
+    champions: mergedChampions,
+  });
+}
 
 export function createEmptyUniverseLore(
   collection?: Partial<SkinCollection>
@@ -132,13 +165,70 @@ export const championService = {
   async getDatabase(): Promise<ChampionDatabase> {
     const local = readLocalStorage();
     if (local) {
+      if (!seedSyncChecked) {
+        seedSyncChecked = true;
+        try {
+          const seed = await fetchSeedDatabase();
+          const lastSynced = localStorage.getItem(SEED_SYNC_KEY);
+          if (lastSynced !== seed.updatedAt) {
+            const merged = mergeChampionsPreservingUniverse(local, seed);
+            writeLocalStorage(merged);
+            localStorage.setItem(SEED_SYNC_KEY, seed.updatedAt);
+            return merged;
+          }
+        } catch {
+          // Ignore network/fetch errors and keep using local cache
+        }
+      }
       memoryCache = local;
       return local;
     }
     if (memoryCache) return memoryCache;
     const seed = await fetchSeedDatabase();
+    seedSyncChecked = true;
+    localStorage.setItem(SEED_SYNC_KEY, seed.updatedAt);
     memoryCache = seed;
     return seed;
+  },
+
+  async syncChampionsFromSeed(): Promise<{
+    db: ChampionDatabase;
+    addedChampions: number;
+    addedSkins: number;
+  }> {
+    const local = readLocalStorage();
+    const seed = await fetchSeedDatabase();
+    if (!local) {
+      memoryCache = seed;
+      localStorage.setItem(SEED_SYNC_KEY, seed.updatedAt);
+      return {
+        db: seed,
+        addedChampions: seed.champions.length,
+        addedSkins: seed.champions.reduce((a, c) => a + c.skins.length, 0),
+      };
+    }
+
+    const beforeChampIds = new Set(local.champions.map((c) => c.id));
+    const beforeSkinCount = local.champions.reduce(
+      (a, c) => a + c.skins.length,
+      0
+    );
+    const merged = mergeChampionsPreservingUniverse(local, seed);
+    const addedChampions = merged.champions.filter(
+      (c) => !beforeChampIds.has(c.id)
+    ).length;
+    const afterSkinCount = merged.champions.reduce(
+      (a, c) => a + c.skins.length,
+      0
+    );
+
+    writeLocalStorage(merged);
+    localStorage.setItem(SEED_SYNC_KEY, seed.updatedAt);
+    return {
+      db: merged,
+      addedChampions,
+      addedSkins: Math.max(0, afterSkinCount - beforeSkinCount),
+    };
   },
 
   // --- CHAMPIONS CRUD ---
@@ -369,8 +459,12 @@ export const championService = {
 
   async resetToDefault(): Promise<ChampionDatabase> {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SEED_SYNC_KEY);
     memoryCache = null;
+    seedSyncChecked = false;
     const seed = await fetchSeedDatabase();
+    localStorage.setItem(SEED_SYNC_KEY, seed.updatedAt);
+    seedSyncChecked = true;
     memoryCache = seed;
     return seed;
   },
